@@ -1165,3 +1165,57 @@ footer > div {
   }
 }
 
+
+/* パンくずリスト（Home > ページ名）の洗練された横並びデザイン */
+.breadcrumb,
+nav[aria-label*="パンくず"],
+nav[aria-label*="breadcrumb" i] {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 1032px !important;
+  margin: 0 auto 24px !important;
+  padding: 8px 16px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  color: #64748b !important;
+  list-style: none !important;
+}
+.breadcrumb ul,
+.breadcrumb ol {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.breadcrumb li {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  font-size: 13px !important;
+}
+.breadcrumb li + li::before {
+  content: "›";
+  color: #94a3b8;
+  font-weight: 700;
+}
+.breadcrumb a {
+  color: #2563eb !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+}
+.breadcrumb a:hover {
+  text-decoration: underline !important;
+}
+
+
+
+
