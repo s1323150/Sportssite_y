@@ -1245,6 +1245,100 @@ header .nav-list a {
   font-size: 0.95rem !important;
 }
 
+/* ==========================================================================
+   スマホ画面（768px以下）でもヘッダー＆メニューを綺麗な横並びにする上書き
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* ヘッダーの横幅・余白をスマホ向けにコンパクト化 */
+  header {
+    padding: 10px 12px !important;
+    background-color: #000000 !important;
+  }
+
+  header .container,
+  header > div {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 !important;
+    gap: 8px !important;
+  }
+
+  /* ロゴサイズをスマホに合わせて少し小さくし、1行に収める */
+  header .site-logo {
+    font-size: 1.15rem !important;
+    letter-spacing: 0.06em !important;
+    white-space: nowrap !important;
+  }
+
+  /* お問い合わせボタン（.header-cta）がある場合は右端にコンパクト配置 */
+  .header-cta {
+    width: auto !important;
+    padding: 6px 12px !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* ナビゲーションエリアを横幅いっぱいに確保 */
+  header nav.nav {
+    width: 100% !important;
+    margin-left: 0 !important;
+    order: 3; /* ロゴとCTAの下の行に横並びメニューを配置 */
+  }
+
+  /* メニュー項目をスマホでも必ず横一列に並べる */
+  header .nav-list {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;       /* 縦に落ちるのを完全に防ぐ */
+    align-items: center !important;
+    justify-content: space-between !important; /* 画面幅いっぱいに均等配置 */
+    width: 100% !important;
+    gap: 4px !important;
+    margin: 0 !important;
+    padding: 6px 0 2px !important;
+    overflow-x: auto !important;        /* 項目が多い場合だけ横スワイプ可能に */
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  header .nav-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  header .nav-list li {
+    flex: 1 1 auto;                     /* 各項目を均等幅に広げる */
+    text-align: center;
+    margin: 0 !important;
+  }
+
+  header .nav-list li a {
+    display: block !important;
+    width: 100% !important;
+    padding: 8px 6px !important;
+    font-size: 13px !important;         /* スマホ1行に収まりやすい文字サイズ */
+    font-weight: 600 !important;
+    color: #f8fafc !important;
+    text-align: center !important;
+    white-space: nowrap !important;     /* 文字の途中改行を防止 */
+    border-radius: 6px !important;
+  }
+
+  /* タップ時・現在ページのハイライト */
+  header .nav-list li a:hover,
+  header .nav-list li a:focus {
+    background-color: rgba(255, 255, 255, 0.14) !important;
+    color: #e6ff00 !important;
+  }
+
+  header .nav-list li a.active,
+  header .nav-list li a[aria-current="page"] {
+    background-color: rgba(230, 255, 0, 0.18) !important;
+    color: #e6ff00 !important;
+    border-bottom: 2px solid #e6ff00 !important;
+  }
+}
+
 
 
 
