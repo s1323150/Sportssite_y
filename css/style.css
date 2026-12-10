@@ -1216,6 +1216,11 @@ nav[aria-label*="breadcrumb" i] {
   text-decoration: underline !important;
 }
 
+
+
+
+
+
 /* ハンバーガーボタンを非表示にして常に横並びメニューを表示 */
 .hamburger,
 .hamburger-btn,
@@ -1245,100 +1250,61 @@ header .nav-list a {
   font-size: 0.95rem !important;
 }
 
+
 /* ==========================================================================
-   スマホ画面（768px以下）でもヘッダー＆メニューを綺麗な横並びにする上書き
+   PC表示のみ：店舗情報の中央揃え ＆ 商品カードの縦長を解消
    ========================================================================== */
-@media (max-width: 768px) {
-  /* ヘッダーの横幅・余白をスマホ向けにコンパクト化 */
-  header {
-    padding: 10px 12px !important;
-    background-color: #000000 !important;
-  }
-
-  header .container,
-  header > div {
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    padding: 0 !important;
-    gap: 8px !important;
-  }
-
-  /* ロゴサイズをスマホに合わせて少し小さくし、1行に収める */
-  header .site-logo {
-    font-size: 1.15rem !important;
-    letter-spacing: 0.06em !important;
-    white-space: nowrap !important;
-  }
-
-  /* お問い合わせボタン（.header-cta）がある場合は右端にコンパクト配置 */
-  .header-cta {
-    width: auto !important;
-    padding: 6px 12px !important;
-    font-size: 0.8rem !important;
-  }
-
-  /* ナビゲーションエリアを横幅いっぱいに確保 */
-  header nav.nav {
-    width: 100% !important;
-    margin-left: 0 !important;
-    order: 3; /* ロゴとCTAの下の行に横並びメニューを配置 */
-  }
-
-  /* メニュー項目をスマホでも必ず横一列に並べる */
-  header .nav-list {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;       /* 縦に落ちるのを完全に防ぐ */
-    align-items: center !important;
-    justify-content: space-between !important; /* 画面幅いっぱいに均等配置 */
-    width: 100% !important;
-    gap: 4px !important;
-    margin: 0 !important;
-    padding: 6px 0 2px !important;
-    overflow-x: auto !important;        /* 項目が多い場合だけ横スワイプ可能に */
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  header .nav-list::-webkit-scrollbar {
-    display: none;
-  }
-
-  header .nav-list li {
-    flex: 1 1 auto;                     /* 各項目を均等幅に広げる */
-    text-align: center;
-    margin: 0 !important;
-  }
-
-  header .nav-list li a {
-    display: block !important;
-    width: 100% !important;
-    padding: 8px 6px !important;
-    font-size: 13px !important;         /* スマホ1行に収まりやすい文字サイズ */
-    font-weight: 600 !important;
-    color: #f8fafc !important;
+@media (min-width: 769px) {
+  /* 1. 店舗情報（Shop Information）を中央揃えにする */
+  .shop-info {
     text-align: center !important;
-    white-space: nowrap !important;     /* 文字の途中改行を防止 */
-    border-radius: 6px !important;
   }
 
-  /* タップ時・現在ページのハイライト */
-  header .nav-list li a:hover,
-  header .nav-list li a:focus {
-    background-color: rgba(255, 255, 255, 0.14) !important;
-    color: #e6ff00 !important;
+  .shop-info-table {
+    display: table !important;
+    width: auto !important;
+    margin: 16px auto !important;
   }
 
-  header .nav-list li a.active,
-  header .nav-list li a[aria-current="page"] {
-    background-color: rgba(230, 255, 0, 0.18) !important;
-    color: #e6ff00 !important;
-    border-bottom: 2px solid #e6ff00 !important;
+  .shop-info-table th,
+  .shop-info-table td {
+    text-align: center !important;
+    padding: 12px 20px !important;
+  }
+
+  /* 2. Productsページの「縦長カード」を解消する */
+  /* 上段：ランニングシューズとトレーニングウェアを2列で並べる */
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    align-items: start !important;
+    gap: 24px !important;
+  }
+
+  /* 下段：3つ目の「スポーツグッズ」カードだけ横幅いっぱいに広げる */
+  .product-card.product-goods {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* スポーツグッズの中の3商品（.product-subcard）を縦積みから横3列にする */
+  .product-subgrid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 20px !important;
+    width: 100% !important;
+  }
+
+  /* 各商品カード・サブカードの余白と画像サイズをコンパクトに整える */
+  .product-card,
+  .product-subcard {
+    max-width: 100% !important;
+    padding: 20px !important;
+    justify-content: flex-start !important;
+  }
+
+  .product-card img,
+  .product-subcard img,
+  .product-image {
+    max-height: 160px !important;
+    margin: 12px auto !important;
   }
 }
-
-
-
-
