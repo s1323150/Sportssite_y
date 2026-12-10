@@ -1308,3 +1308,222 @@ header .nav-list a {
     margin: 12px auto !important;
   }
 }
+
+
+/* ==========================================================================
+   スマホ表示（768px以下）：メニューを折り返さず綺麗な横1列に並べる
+   ========================================================================== */
+@media (max-width: 768px) {
+  header .container,
+  header > div {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 10px 12px !important;
+    gap: 8px !important;
+  }
+
+  header .site-logo {
+    font-size: 1.2rem !important;
+    margin: 0 !important;
+  }
+
+  header nav.nav {
+    width: 100% !important;
+    margin-left: 0 !important;
+    justify-content: center !important;
+  }
+
+  header .nav-list {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;       /* 2段落ち・折り返しを完全に防ぐ */
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    gap: 4px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: auto !important;        /* 画面が極端に狭い場合のみ横スクロール可 */
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  header .nav-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  header .nav-list li {
+    flex: 1 1 auto !important;
+    margin: 0 !important;
+    text-align: center !important;
+  }
+
+  header .nav-list li a {
+    display: block !important;
+    width: 100% !important;
+    padding: 7px 4px !important;
+    font-size: 12.5px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+}
+
+
+/* ==========================================================================
+   各ページのヒーローエリア（タイトル周辺）のサブタイトル文字色を変更
+   ========================================================================== */
+
+/* 1. トップページ（index_2.html）の「MOVE FORWARD. YOUR WAY.」 */
+.page-hero > .container > p:first-of-type {
+  color: #1e40af !important; /* ← お好みの色コードに変更してください */
+  font-weight: 700 !important;
+  letter-spacing: 0.08em;
+}
+
+/* 2. Aboutページ（page_2_4.html）の「About / STRIDE SPORTSについて」 */
+.about-hero .hero-subtitle {
+  color: #1e40af !important; /* ← お好みの色コードに変更してください */
+  font-weight: 700 !important;
+}
+
+/* 3. Accessページ（page_4_6.html）の「STRIDE SPORTSへのアクセス」 */
+.page-hero-access .page-hero-subtitle {
+  color: #1e40af !important; /* ← お好みの色コードに変更してください */
+  font-weight: 700 !important;
+}
+
+/* 4. Contactページ（page_5_3.html）の「LET’S FIND YOUR NEXT GEAR.」と「お問い合わせ」 */
+.page-hero-contact .hero-subtitle,
+.page-hero-contact .hero-subtext {
+  color: #1e40af !important; /* ← お好みの色コードに変更してください */
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   index（トップ）と contact（お問い合わせ）の追加サブタイトル文字色を変更
+   ========================================================================== */
+
+/* 1. index（トップページ）の追加サブタイトル */
+/* 「走る日も、鍛える日も。あなたの挑戦を支えるウェアとシューズを。」 */
+.page-hero > .container > p:last-of-type {
+  color: #1e40af !important; /* ← お好みの色コードに変更してください */
+  font-weight: 600 !important;
+}
+
+/* カテゴリーカード内のサブタイトル（「自分のペースで、走り続ける。」など） */
+.category-card p {
+  color: #1e40af !important; /* ← お好みの色コードに変更してください */
+  font-weight: 600 !important;
+}
+
+/* セクション見出し内のサブタイトル（「新着アイテム」「人気のスポーツグッズ」「お知らせ」「お問い合わせ」） */
+#new-arrivals-title small,
+#popular-gear-title small,
+#news-title small,
+.featured-products h3 small {
+  color: #1e40af !important; /* ← お好みの色コードに変更してください */
+}
+
+/* 2. contact（お問い合わせページ）の追加サブタイトル */
+/* 「How Can We Help?」直下の「お問い合わせのご案内」 */
+.contact-help > p:first-of-type {
+  color: #1e40af !important; /* ← お好みの色コードに変更してください */
+  font-weight: 700 !important;
+}
+
+/* 「Contact Form お問い合わせフォーム」「FAQ よくあるご質問」「Shop Information 店舗情報」の日本語部分 */
+.contact-form h2 span,
+.faq h2 span,
+.shop-info h3 span {
+  color: #1e40af !important; /* ← お好みの色コードに変更してください */
+}
+
+/* ==========================================================================
+   全ページ共通：パンくずリストを黒いヒーロー枠（.page-hero）より上に配置する
+   ========================================================================== */
+
+/* 1. ヒーロー枠自体の上にパンくず用のスペース（44px）を空け、はみ出し表示を許可する */
+main.main-content .page-hero {
+  position: relative !important;
+  margin-top: 48px !important;
+  overflow: visible !important;
+}
+
+/* 2. 黒い枠の内部コンテナの position を解除し、枠外（上側）へ移動できるようにする */
+main.main-content .page-hero .container,
+main.main-content .page-hero .hero-inner {
+  position: static !important;
+}
+
+/* 3. パンくずリスト本体を黒い枠のすぐ上（-42px）にピタッと配置 */
+main.main-content .page-hero nav[aria-label="パンくずリスト"],
+main.main-content .page-hero nav.breadcrumb {
+  position: absolute !important;
+  top: -42px !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 1080px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  display: flex !important;
+  justify-content: flex-start !important; /* 左端揃え（中央にしたい場合は center に変更） */
+  align-items: center !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  z-index: 5 !important;
+}
+
+/* 4. パンくずのリスト部分をスッキリした横並びに整える */
+main.main-content .page-hero nav[aria-label="パンくずリスト"] ol,
+main.main-content .page-hero nav.breadcrumb ol {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 4px 0 !important;
+  list-style: none !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+}
+
+main.main-content .page-hero nav[aria-label="パンくずリスト"] li,
+main.main-content .page-hero nav.breadcrumb li {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  color: #475569 !important;
+  font-weight: 600 !important;
+}
+
+main.main-content .page-hero nav[aria-label="パンくずリスト"] li + li::before,
+main.main-content .page-hero nav.breadcrumb li + li::before {
+  content: "/" !important;
+  color: #94a3b8 !important;
+  font-weight: 400 !important;
+}
+
+main.main-content .page-hero nav[aria-label="パンくずリスト"] a,
+main.main-content .page-hero nav.breadcrumb a {
+  color: #1e40af !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+main.main-content .page-hero nav[aria-label="パンくずリスト"] a:hover,
+main.main-content .page-hero nav.breadcrumb a:hover {
+  text-decoration: underline !important;
+}
+
+/* スマホ幅（768px以下）での左右余白調整 */
+@media (max-width: 768px) {
+  main.main-content .page-hero nav[aria-label="パンくずリスト"],
+  main.main-content .page-hero nav.breadcrumb {
+    padding: 0 14px !important;
+  }
+}
